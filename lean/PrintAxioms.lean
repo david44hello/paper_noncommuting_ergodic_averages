@@ -1,0 +1,38 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+import FreeGroupErgodic
+
+#check @FreeGroupErgodic.theorem1_main
+#check @FreeGroupErgodic.lemma2_parity_prod_nonconstant
+#check @FreeGroupErgodic.parityBoundary_nonempty
+#check @FreeGroupErgodic.parityBoundary_injective
+#check @FreeGroupErgodic.eq1_integral_signChar_boundary
+#check @FreeGroupErgodic.eq1_integral_signChar_other
+#check @FreeGroupErgodic.prop3_mixing_all_orders
+#check @FreeGroupErgodic.cor4_weighted_L2_convergence
+#check @FreeGroupErgodic.lemma5_subtree_bernoulli
+#check @FreeGroupErgodic.prop6_proper_subgroup_bernoulli
+#check @FreeGroupErgodic.prop6_cyclic_bernoulli_of_ge_three
+#check @FreeGroupErgodic.proper_subtuple_ae_convergence
+#check @FreeGroupErgodic.prop7_two_gen_bernoulli
+#check @FreeGroupErgodic.theorem1_part2_ordinary_L2
+#check @FreeGroupErgodic.theorem1_part3_oscillation
+#check @FreeGroupErgodic.witness_k2_nonvacuous
+
+#print axioms FreeGroupErgodic.theorem1_main
+#print axioms FreeGroupErgodic.lemma2_parity_prod_nonconstant
+#print axioms FreeGroupErgodic.parityBoundary_nonempty
+#print axioms FreeGroupErgodic.parityBoundary_injective
+#print axioms FreeGroupErgodic.eq1_integral_signChar_boundary
+#print axioms FreeGroupErgodic.eq1_integral_signChar_other
+#print axioms FreeGroupErgodic.prop3_mixing_all_orders
+#print axioms FreeGroupErgodic.cor4_weighted_L2_convergence
+#print axioms FreeGroupErgodic.lemma5_subtree_bernoulli
+#print axioms FreeGroupErgodic.prop6_proper_subgroup_bernoulli
+#print axioms FreeGroupErgodic.prop6_cyclic_bernoulli_of_ge_three
+#print axioms FreeGroupErgodic.proper_subtuple_ae_convergence
+#print axioms FreeGroupErgodic.prop7_two_gen_bernoulli
+#print axioms FreeGroupErgodic.theorem1_part2_ordinary_L2
+#print axioms FreeGroupErgodic.theorem1_part3_oscillation
+#print axioms FreeGroupErgodic.witness_k2_nonvacuous
