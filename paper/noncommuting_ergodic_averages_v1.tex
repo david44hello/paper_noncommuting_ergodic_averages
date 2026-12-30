@@ -1,0 +1,386 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={One Noncommuting Pair Can Make Multiple Ergodic Averages Diverge Almost Everywhere Despite Mixing of All Orders and Norm Convergence},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[One noncommuting pair can make ergodic averages diverge]{One Noncommuting Pair Can Make Multiple Ergodic Averages Diverge Almost Everywhere Despite Mixing of All Orders and Norm Convergence}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A30; Secondary 37A15, 37A25, 20F36}
+\keywords{multiple ergodic averages, pointwise convergence, noncommuting transformations, mixing of all orders, Bernoulli actions, right-angled Artin groups}
+
+\newcommand{\Lists}{\mathcal V}
+\newcommand{\E}{\mathbb E}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25773886}{December 30, 2026, 01:48 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VSJQZ.RBSDS}{mathpreprints.org/VSJQZ.RBSDS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every $k\ge2$ we construct probability-preserving automorphisms $S_1,\ldots,S_k$ with exactly one noncommuting pair and the following properties. The action of the group they generate is mixing of all orders. For all bounded functions $f_1,\ldots,f_k$ the averages over $1\le n\le N$ of the products $f_1(S_1^nx)\cdots f_k(S_k^nx)$ converge in $L^2$ to the product of the integrals, and the same holds for every sequence of probability weights whose largest atom tends to zero. For every nonempty proper subset of the maps the ordinary averages converge almost everywhere for all bounded functions. Yet for one $k$-tuple of functions with values $\pm1$ the full ordinary averages have upper limit $1$ and lower limit $-1$ almost everywhere. So neither mixing of all orders nor norm convergence for all bounded functions forces pointwise convergence once a single commutation is missing. More generally, we realize every noncomplete commutation graph by a faithful action of its right-angled Artin group with these properties. For the free group on $k$ generators we construct a second action that is mixing of all orders, with the same convergence in $L^2$ and the same convergence and divergence of the ordinary averages. In it every nonidentity element is a Bernoulli transformation, and every nonempty proper subset of the generators generates a Bernoulli action.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VSJQZ.RBSDS}{mathpreprints.org/VSJQZ.RBSDS} and \href{https://github.com/david44hello/paper_noncommuting_ergodic_averages/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 01:48 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25773886}{doi:10.5281/zenodo.25773886} (latest \href{https://doi.org/10.5281/zenodo.25773885}{25773885}) \textperiodcentered{} \href{https://github.com/david44hello/paper_noncommuting_ergodic_averages/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_noncommuting_ergodic_averages/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Let $S_1,\ldots,S_k$ be probability-preserving automorphisms of a common probability space $(X,\mu)$, and let $f_1,\ldots,f_k$ be bounded measurable functions. Consider the averages
+\begin{equation}\label{eq:averages}
+ A_N(x)=\frac1N\sum_{n=1}^N f_1(S_1^nx)f_2(S_2^nx)\cdots f_k(S_k^nx).
+\end{equation}
+If the maps commute, $A_N$ converges in $L^2(\mu)$ by a theorem of Tao \cite{Tao}, and for $k=2$ it converges almost everywhere \cite{Lean,GXZ}. Without commutation even the integrals of $A_N$ can diverge \cite{FLW,Austin}, and convergence in $L^2$ can fail for maps of zero entropy \cite{HSY}. In all these examples convergence fails already in norm. This leaves a question about the noncommuting setting: if the averages converge in $L^2$ for \emph{all} bounded functions, and the maps generate an action that is mixing of all orders, must they also converge almost everywhere?
+
+We show that the answer is no for every $k\ge2$, even if only a single pair of the maps fails to commute (Table~\ref{tab:known}).
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}l@{}}
+\toprule
+ & Maps & Norm convergence for all bounded functions & What diverges\\
+\midrule
+Frantzikinakis, Lesigne, Wierdl \cite{FLW} & two Bernoulli maps & no & integrals of $A_N$\\
+Austin \cite{Austin} & two maps, which can be rigid & no & integrals of $A_N$\\
+Huang, Shao, Ye \cite{HSY} & two maps of zero entropy & no & $A_N$ in $L^2$\\
+\textbf{Theorem~\ref{thm:graph}} & \textbf{any number} $\boldsymbol{k\ge2}$ \textbf{of maps, at least one noncommuting pair} & \textbf{yes} & $\boldsymbol{A_N}$ \textbf{only pointwise}\\
+\textbf{Theorem~\ref{thm:free}} & \textbf{any number} $\boldsymbol{k\ge2}$ \textbf{of Bernoulli maps, free generators} & \textbf{yes} & $\boldsymbol{A_N}$ \textbf{only pointwise}\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Examples of divergence for noncommuting maps. In the first three rows convergence fails already in norm. In the last two rows the averages converge in $L^2$ for all bounded functions, the action is mixing of all orders, and the averages still diverge almost everywhere for one tuple of functions.}\label{tab:known}
+\end{table}
+
+To say which pairs commute, let $\Gamma$ be a finite simple graph on the vertices $1,\ldots,k$, and let
+\[
+ G_\Gamma=\langle s_1,\ldots,s_k\mid s_is_j=s_js_i\text{ whenever }\{i,j\}\text{ is an edge of }\Gamma\rangle
+\]
+be its right-angled Artin group. It is $\mathbb Z^k$ when $\Gamma$ is complete, and free on $s_1,\ldots,s_k$ when $\Gamma$ has no edges. If $\{i,j\}$ is not an edge, then $s_i$ and $s_j$ generate a free group of rank two, since killing all other generators is a retraction onto that group.
+
+Let $G$ be a countable group that acts on a standard probability space $(X,\mu)$ by probability-preserving automorphisms. The action is \emph{faithful} if every element other than the identity $1_G$ moves the points of a set of positive measure. It is \emph{mixing of all orders} if for every $m\ge2$ and all bounded measurable functions $F_1,\ldots,F_m$ the integral of $\prod_{l}F_l(a_l^{-1}x)$ tends to $\prod_l\int F_l\,d\mu$ whenever the elements $a_1,\ldots,a_m$ of $G$ vary so that $a_l^{-1}a_{l'}$ leaves every finite subset of $G$ for all $l\ne l'$. It is \emph{Bernoulli}, or a \emph{Bernoulli shift}, if it is measurably isomorphic to the shift action of $G$ on a product of copies of one fixed probability space indexed by $G$. A single automorphism is a \emph{Bernoulli transformation} if the action of $\mathbb Z$ by its powers is Bernoulli.
+
+For an action of $G_\Gamma$ we always put $S_ix=s_i^{-1}x$. For bounded measurable complex functions $f_1,\ldots,f_k$ and a nonempty set $J\subseteq\{1,\ldots,k\}$ write
+\begin{equation}\label{eq:notation}
+ Y_{J,n}(x)=\prod_{i\in J}f_i(S_i^nx),\qquad
+ c_J=\prod_{i\in J}\int f_i\,d\mu,\qquad
+ A_{J,N}=\frac1N\sum_{n=1}^N Y_{J,n}.
+\end{equation}
+
+\begin{theorem}\label{thm:graph}
+Let $k\ge2$, and let $\Gamma$ be a simple graph on $\{1,\ldots,k\}$ that is not complete. There is a faithful probability-preserving action of $G_\Gamma$ on a standard probability space $(X,\mu)$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:mix} The action is mixing of all orders.
+\item\label{it:norm} Let $w_N$, $N\ge1$, be probability weights on the positive integers with $\sup_nw_N(n)\to0$. Then $\sum_{n\ge1}w_N(n)Y_{J,n}\to c_J$ in $L^2(\mu)$ for all bounded $f_i$ and every nonempty $J$. In particular $A_{J,N}\to c_J$ in $L^2(\mu)$.
+\item\label{it:proper} For all bounded $f_i$ and every nonempty proper subset $J$ of $\{1,\ldots,k\}$, $A_{J,N}\to c_J$ almost everywhere. More generally, for each $N$ let $\Lists_N$ be a finite nonempty set of vectors $v=(v_1,\ldots,v_N)$ of complex numbers with $|v_n|\le1$, and suppose that $\log|\Lists_N|=o(N)$. Then almost everywhere
+\[
+ \max_{v\in\Lists_N}\left|\frac1N\sum_{n=1}^Nv_n\bigl(Y_{J,n}-c_J\bigr)\right|\longrightarrow0 .
+\]
+\item\label{it:osc} For $J=\{1,\ldots,k\}$ there are functions $f_1,\ldots,f_k$ with values in $\{-1,1\}$ for which $\limsup_NA_{J,N}=1$ and $\liminf_NA_{J,N}=-1$ almost everywhere.
+\end{enumerate}
+\end{theorem}
+
+The exceptional null sets in \ref{it:proper} may depend on the functions and on the sequence $(\Lists_N)$. Since the action is faithful, $S_i$ and $S_j$ commute exactly when $\{i,j\}$ is an edge of $\Gamma$. For the complete graph with one edge removed, $G_\Gamma$ is the product $F_2\times\mathbb Z^{k-2}$ of a free group of rank two and a free abelian group, and exactly one pair of the maps does not commute. For $k=2$ the contrast is complete: averages for two commuting maps always converge almost everywhere, while for two noncommuting maps none of the good properties \ref{it:mix}--\ref{it:proper} prevents divergence.
+
+When no two generators commute, we can ask for more: the maps can be Bernoulli, and so can every action that uses only some of the generators.
+
+\begin{theorem}\label{thm:free}
+Let $k\ge2$, and let $G=G_\Gamma$ for the graph $\Gamma$ without edges, that is, the free group on $s_1,\ldots,s_k$. There is a probability-preserving action of $G$ on a standard probability space with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:freemix} The action is mixing of all orders. Every nonidentity element of $G$ acts as a Bernoulli transformation, and for every nonempty proper subset $J$ of $\{1,\ldots,k\}$ the subgroup generated by the $s_i$ with $i\in J$ acts as a Bernoulli shift.
+\item\label{it:freenorm} The convergence in $L^2$ in Theorem~\textup{\ref{thm:graph}\ref{it:norm}} holds for all bounded functions, all such weights and every nonempty $J$. For every nonempty proper $J$ and all bounded functions, $A_{J,N}\to c_J$ almost everywhere.
+\item\label{it:freeosc} For $J=\{1,\ldots,k\}$ there are functions $f_1,\ldots,f_k$ with values in $\{-1,1\}$ for which $\limsup_NA_{J,N}=1$ and $\liminf_NA_{J,N}=-1$ almost everywhere.
+\end{enumerate}
+\end{theorem}
+
+In \ref{it:freemix} it is essential that the subgroup is generated by some of the given generators. The whole action is not Bernoulli, and neither is the action of the proper subgroup generated by the squares $s_1^2,\ldots,s_k^2$ (Remark~\ref{rem:squares}). The two theorems use different probability laws, and we make the Bernoulli assertions only for the action in Theorem~\ref{thm:free}.
+
+\paragraph{Comparison with earlier work.} Divergence for noncommuting maps is not new in itself, and Table~\ref{tab:known} shows what our examples add. Frantzikinakis, Lesigne and Wierdl \cite[Theorem~1.7 and Lemma~4.1]{FLW} take any two injective sequences of nonzero integers as times and construct two Bernoulli transformations for which the integrals of the averages diverge. Their Lemma~4.1 prescribes two values for the measures of the intersections $T^{-a(n)}A\cap S^{-b(n)}A$, one on an arbitrary set of times $n$ and the other off it, and they credit the underlying constructions to Berend and to Furstenberg. Austin \cite{Austin} obtains integrals with upper limit $1$ and lower limit $-1$ for a Gaussian function and two isomorphic transformations, which can be rigid. The divergence persists when the function is truncated at a high level, so it occurs for bounded functions as well. Huang, Shao and Ye \cite{HSY} obtain divergence in norm for two transformations of zero entropy and bounded functions. Our proofs do not use these results. What is new here is the combination: norm convergence for all bounded functions, mixing of all orders for the whole action, convergence almost everywhere for every proper subset of the maps, and divergence almost everywhere for the full tuple.
+
+Our examples do not decide what happens when all maps commute. For $k\ge3$ commuting transformations we know of no general theorem on convergence almost everywhere of \eqref{eq:averages}. A companion paper \cite{Goel} proves, for every $k$, a version in which the starting point is also averaged along any $k-2$ of the maps.
+
+\section{Idea of the proof}\label{sec:idea}
+Put random signs $x_{i,g}$ at every group element $g$, one for each color $i=1,\ldots,k$, and let the group translate this configuration. If $f_i$ reads the sign of color $i$ at the identity, the product in \eqref{eq:averages} at time $n$ is
+\[
+ P_{1_G,n}=\prod_{i=1}^kx_{i,s_i^n}.
+\]
+The averages diverge if the random sequence $n\mapsto P_{1_G,n}$ is constantly $1$ on infinitely many intervals and constantly $-1$ on infinitely many others, and each of these intervals is much longer than everything before it. Such intervals can still be rare. So we want to prescribe the law of this sequence, and by invariance the law of the corresponding sequence $P_{g,n}$ at every group element $g$, and otherwise leave the signs as random as possible.
+
+\emph{The products can be prescribed.} Join each pair $(g,n)$ to the signs of two noncommuting colors that occur in $P_{g,n}$. A cycle in this graph would be a nontrivial relation in a free group of rank two. So the graph is a forest, no nonempty product of different $P_{g,n}$ is constant, and every joint law of the products is possible (Lemma~\ref{lem:twoforest}). This is where the missing commutation enters.
+
+\emph{Mixing and norm convergence.} The expectation of a product of finitely many signs is zero unless it is a product of some $P_{g,n}$. In that case it is small as soon as many products or large times $n$ occur, because long constant intervals are rare. Hence a noticeable expectation forces a representation as a product of boundedly many $P_{g,n}$ with bounded times $n$. Each component that is connected through shared signs then has bounded diameter, and components at sufficiently separated places use independent data. So expectations factor when groups of signs move far apart. This gives mixing of all orders (Proposition~\ref{prop:mixing}), and mixing gives the norm convergence by expanding a square.
+
+\emph{Proper subsets of the maps.} If one generator is left out, the full products $P_{g,n}$ cannot be observed directly, but nearby group elements could still conspire: with a central generator $s_3$ the color $3$ cancels in $P_{1_G,n+1}P_{s_3,n}$ (Remark~\ref{rem:priorities}). For Theorem~\ref{thm:graph} we therefore let neighboring group elements compete, so that no two of them can have a prescribed constant interval at the same place. For a proper subset of the maps, observations of finitely many signs are then independent across sufficiently separated sets of times. Exponential bounds for independent variables give convergence almost everywhere for such observations, and approximation extends it to all bounded functions.
+
+\emph{Bernoulli restrictions.} For Theorem~\ref{thm:free} the choices at different group elements are independent. The group elements and the lines $g\langle s_i\rangle$ form a tree. If a subgroup leaves at least one line free at each point of an invariant subtree, one can solve the equations for $P_{g,n}$ outwards from the subtree. The remaining signs are then independent fair signs conditional on the prescribed products, which displays the restricted action as a Bernoulli shift. For $k=2$ and a cyclically reduced word that uses both generators no line is left free, and we recode the signs along the axis of this word (Section~\ref{sec:two-cyclic}).
+
+\section{Signs with prescribed products}\label{sec:signs}
+Fix a graph $\Gamma$ that is not complete and write $G=G_\Gamma$. Relabel the vertices so that $\{1,2\}$ is not an edge. Then $F=\langle s_1,s_2\rangle$ is free on $s_1,s_2$. Let $R:G\to F$ be the retraction that sends the other generators to $1_G$. For each $j$ let $\pi_j:G\to\mathbb Z$ be the homomorphism that sends $s_j$ to one and the other generators to zero, and put $\chi=\sum_j\pi_j$. Use the compact group of signs
+\[
+ X=\{-1,1\}^{\{1,\ldots,k\}\times G},\qquad (ax)_{i,g}=x_{i,a^{-1}g}\quad(a\in G).
+\]
+We call $i$ the color of the coordinate $(i,g)$. For every center $g\in G$ and every integer $n$ let
+\[
+ P_{g,n}(x)=\prod_{i=1}^kx_{i,gs_i^n}.
+\]
+We will prescribe the joint law of the products with $n\ge1$ only. For a finite set $D\subset G\times\mathbb Z$ let $\partial D$ be the set of sign coordinates that occur an odd number of times in the products $P_{g,n}$ with $(g,n)\in D$. For a finite set $A$ of coordinates let $X_A$ be the product of its signs. Thus $\prod_{(g,n)\in D}P_{g,n}=X_{\partial D}$.
+
+\begin{lemma}\label{lem:twoforest}
+For every finite nonempty $D\subset G\times\mathbb Z$ the set $\partial D$ contains a coordinate of color~$1$ or~$2$.
+\end{lemma}
+\begin{proof}
+Join each pair in $D$ to its two coordinates of colors 1 and 2. A transition through a coordinate of color $i$ from $(g,n)$ to a distinct $(g',m)$ gives $g'=gs_i^{n-m}$ with $n\ne m$. A simple cycle would therefore give a nonempty reduced product of alternating nonzero powers of $s_1$ and $s_2$ equal to the identity. The graph is thus a forest. Every pair has degree two, so the leaves are sign coordinates, and a leaf occurs exactly once.
+\end{proof}
+
+Consequently the continuous homomorphism $x\mapsto(P_{g,n})_{g\in G,\,n\ge1}$ is onto. Indeed, by Lemma~\ref{lem:twoforest} the image of product Haar measure integrates every nonconstant sign monomial to zero. By finite Fourier expansion this image is product Haar measure, and the compact image of $X$ has full measure for a law with full support.
+
+Take any law of the products $(P_{g,n})_{n\ge1}$ that is invariant under left translation of the centers $g$. Take Haar probability on each corresponding coset of the kernel of this homomorphism and integrate to obtain a probability measure $\mu$ on $X$. This is well defined, since averaging a continuous function over translates of the kernel gives a continuous function of the image point. By equivariance $\mu$ is invariant under $G$. Write $\E$ for the expectation in the prescribed law of the products and $\E_\mu$ for the integral with respect to $\mu$. We have
+\begin{equation}\label{eq:moment}
+ \E_\mu X_A=
+ \begin{cases}
+ \displaystyle\E\prod_{(g,n)\in D}P_{g,n},&A=\partial D\text{ for some finite }D\subset G\times\{1,2,\ldots\},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+In fact a character with nonzero coset average is trivial on the kernel, hence descends to a continuous sign character of the image. Its kernel is open, so it is a finite sign monomial. We call $D$ the \emph{representation} of $A$. It is unique by Lemma~\ref{lem:twoforest} applied to symmetric differences. The same formula, with Lemma~\ref{lem:twoforest} for all integers $n$, shows that the products $P_{g,n}$ with $n\le0$ are independent fair signs, independent of the prescribed products.
+
+\begin{proposition}\label{prop:mixing}
+Suppose that the law of the products satisfies the following two conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:bounded} For every $\epsilon>0$ there is an integer $M$ such that every finite set $A$ with $|\E_\mu X_A|\ge\epsilon$ has a representation $D$ with $|D|\le M$ and $n\le M$ for all $(g,n)\in D$.
+\item\label{it:local} The products are functions of independent random variables $\omega_g$, $g\in G$, such that $P_{g,n}$ depends only on the $\omega_{gh}$ with $h$ in a finite set $K_n\subset G$ that does not depend on $g$.
+\end{enumerate}
+Then the action of $G$ on $(X,\mu)$ is mixing of all orders. For all bounded $f_i$, every nonempty $J\subseteq\{1,\ldots,k\}$ and all probability weights $w_N$ on the positive integers with $\sup_nw_N(n)\to0$,
+\[
+ \sum_{n\ge1}w_N(n)Y_{J,n}\longrightarrow c_J\qquad\text{in }L^2(\mu).
+\]
+\end{proposition}
+\begin{proof}
+Take finitely many nonconstant sign monomials and translate their supports on the left by $a_1,\ldots,a_m$ with each $a_l^{-1}a_{l'}$, $l\ne l'$, leaving every finite set. If all monomials have representations, their translated representations eventually form a disjoint union, and by \ref{it:local} the finite collections of variables $\omega_g$ that determine the products in the different representations are eventually disjoint. Hence the joint expectation is the product of the expectations.
+
+Otherwise the product of the expectations is zero. If the absolute joint expectation stays above some $\epsilon>0$ along a subsequence, take the representations from \ref{it:bounded} of the unions of the translated supports, which are eventually pairwise disjoint. Group the pairs in each representation by connectivity through shared sign coordinates. The centers and boundary coordinates of each component have uniformly bounded word diameter, since both the times and the number of pairs are bounded. Each component has nonempty boundary by Lemma~\ref{lem:twoforest}, and distinct components have disjoint coordinate sets. Thus eventually the boundary of each component lies in a single translated support. Grouping the components by these supports gives a representation of each individual monomial, a contradiction. Finite expansion and approximation in $L^1$ by uniformly bounded functions of finitely many coordinates prove mixing of all orders.
+
+For $i,j\in J$ the elements $s_i^n$ and $s_j^m$ with $(i,n)\ne(j,m)$ separate pairwise as $\min(n,m,|n-m|)\to\infty$, by the homomorphisms $\pi_i$. Thus the centered inner products satisfy
+\[
+ \E_\mu\,(Y_{J,n}-c_J)\overline{(Y_{J,m}-c_J)}\longrightarrow0
+ \qquad\text{as }\min(n,m,|n-m|)\to\infty .
+\]
+Under $w_N\otimes w_N$ the mass of the pairs for which this minimum is at most a fixed positive integer $b$ is at most $(4b+1)\sup_nw_N(n)$. Expanding the square of the $L^2$ norm proves the claimed convergence.
+\end{proof}
+
+\paragraph{Long intervals.} Set $N_0=0$, $N_r=(r!)^3$ and $I_r=(N_{r-1},N_r]\cap\mathbb Z$ for $r\ge1$. Both laws below make the products $P_{g,n}$ constant on some of these intervals.
+
+\begin{lemma}\label{lem:osc}
+Suppose that almost surely the products $P_{1_G,n}$, $n\in I_r$, are all equal to $1$ for infinitely many $r$ and all equal to $-1$ for infinitely many $r$. Then for $f_i(x)=x_{i,1_G}$, $1\le i\le k$, the averages $A_N$ in \eqref{eq:averages} have upper limit $1$ and lower limit $-1$ almost everywhere.
+\end{lemma}
+\begin{proof}
+Here $f_i(S_i^nx)=x_{i,s_i^n}$, so the product at time $n$ is $P_{1_G,n}$. If these signs all equal $\sigma$ on $I_r$, then $|A_{N_r}-\sigma|\le2N_{r-1}/N_r$, which tends to zero.
+\end{proof}
+
+\section{The law for a noncomplete commutation graph}\label{sec:graphlaw}
+The random variables in this section are independent across all centers $g\in G$ and all intervals $I_r$. For each odd $r$ use at each $g$ a fair bit and an independent priority, uniform on $[0,1]$. Declare $(g,r)$ \emph{active} if the bit is one and the priority exceeds all priorities for the same $r$ at the centers
+\begin{equation}\label{eq:neighbors}
+ gs_i^d,\qquad1\le i\le k,\quad1\le|d|\le r.
+\end{equation}
+If $r$ is even, $(g,r)$ is never active. At an active $(g,r)$ use one common fair sign for all $P_{g,n}$ with $n\in I_r$. Otherwise use a separate fair sign at each index. Use independent sign draws for all choices, independent of priorities and bits.
+
+This prescription is invariant under left translation of the centers, so it defines a measure $\mu$ as in Section~\ref{sec:signs}. Two centers at one of the relative positions in \eqref{eq:neighbors} cannot both be active at $r$.
+
+\begin{remark}\label{rem:priorities}
+The competition between neighbors serves the convergence for proper subsets of the maps. Suppose for instance that $k=3$ and that $s_3$ commutes with $s_1$ and $s_2$. Then color $3$ cancels in
+\[
+ P_{1_G,n+1}P_{s_3,n}=\prod_{i=1}^2x_{i,s_i^{n+1}}x_{i,s_3s_i^n}=\prod_{i=1}^2h_i(S_i^nx),\qquad h_i(x)=x_{i,s_i}x_{i,s_3}.
+\]
+If the centers $1_G$ and $s_3$ could be active together at $r$, this observation of $S_1$ and $S_2$ alone would be correlated at widely separated times $n$ in $I_r$. We do not claim that convergence would fail then. With the rule above such correlations do not occur.
+\end{remark}
+
+\begin{proposition}\label{prop:graph}
+The action of $G$ on $(X,\mu)$ is faithful, and it has the properties \textup{\ref{it:mix}}, \textup{\ref{it:norm}} and \textup{\ref{it:osc}} of Theorem~\textup{\ref{thm:graph}}.
+\end{proposition}
+\begin{proof}
+The $2kr$ centers in \eqref{eq:neighbors} are distinct by the maps $\pi_i$, so for odd $r$ the activation probability is $1/[2(1+2kr)]$. Its sum over odd $r$ diverges. At the identity center the events at different odd $r$ are independent, so almost surely there are infinitely many active intervals of each sign. Lemma~\ref{lem:osc} gives \ref{it:osc}.
+
+For a nonempty $D$ the expectation in \eqref{eq:moment} can be nonzero only if with positive probability all pairs $(g,r)$ used by $D$ are active simultaneously. Here $D$ uses $(g,r)$ if $(g,n)\in D$ for some $n\in I_r$. Indeed, conditional on the activation decisions, an inactive pair used by $D$ contributes an independent fair sign. The absolute expectation is thus at most the probability of simultaneous activation. In particular it is at most $1/2$. For the product of one sign and its translate by a nonidentity element this shows that the two signs differ with positive probability. This proves faithfulness.
+
+If $|\E_\mu X_A|\ge\epsilon>0$, all indices $n$ in its representation are bounded in terms of $\epsilon$ and $k$ by the activation probabilities. The number of distinct $(g,r)$ used is at most $\log_2(1/\epsilon)$ by the independent bits. Hence $|D|$ is bounded as well. This is condition \ref{it:bounded} of Proposition~\ref{prop:mixing}. Condition \ref{it:local} holds with $\omega_g$ the collection of all bits, priorities and sign draws at $g$, and with $K_n$ consisting of $1_G$ and the elements $s_i^d$, $1\le|d|\le r$, for $n\in I_r$. Proposition~\ref{prop:mixing} gives \ref{it:mix} and \ref{it:norm}.
+\end{proof}
+
+\section{Proper subsets of the maps}\label{sec:proper}
+We complete the proof of Theorem~\ref{thm:graph} for the measure $\mu$ of Section~\ref{sec:graphlaw}. Fix a nonempty proper subset $J$ of $\{1,\ldots,k\}$. A \emph{cylinder function} is a function of finitely many sign coordinates.
+
+\begin{proposition}\label{prop:dependence}
+Let $f_i$, $i\in J$, be cylinder functions. There is an integer $B\ge0$ such that the observation vectors $(f_i(S_i^nx))_{i\in J}$ in any two finite sets of times at distance greater than $B$ are independent.
+\end{proposition}
+
+We call $\chi(g)$ the height of the coordinate $(i,g)$ and of the center $g$. The proof depends on which generator is absent from $J$.
+
+\subsection{Omitting $s_j$ with $j\ge3$}
+Suppose that some $j\ge3$ is absent from $J$. For $L\ge1$ consider all coordinates $(i,g)$ in the strip $|\pi_j(g)|\le L$.
+
+\begin{lemma}\label{lem:strip}
+There is $M(L)<\infty$ such that whenever $A$ is in this strip and $\E_\mu X_A\ne0$, every $(g,n)$ in its representation satisfies $|\pi_j(g)|\le L$ and $n\le M(L)$.
+\end{lemma}
+\begin{proof}
+For each fixed value of $\pi_j(g)$, the pairs at this level have their coordinates of colors 1 and 2 entirely at the same level. If any pairs occurred at a level outside the strip, Lemma~\ref{lem:twoforest} for the pairs at this level would give a boundary coordinate outside the strip.
+
+Recall that even intervals are never active, so all indices of the representation lie in odd intervals. Suppose now that $n>2L$ lies in an odd interval $I_r$ with $r>2L$ large enough that both neighboring even intervals have lengths greater than $2L$. The coordinate of color $j$ contributed by $(g,n)$ lies outside the strip. Thus a second pair $(g',m)$ must use that coordinate. This gives
+\[
+ g'=gs_j^{n-m},\qquad0<|n-m|\le2L.
+\]
+Both pairs must be able to occur in active intervals simultaneously. The index $m$ cannot lie in a neighboring even interval or beyond one, so it is in $I_r$. But the priority comparison precludes simultaneous activation of these two centers at $r$. All sufficiently large indices have therefore been excluded.
+\end{proof}
+
+Within the strip, two finite sets of coordinates are independent whenever their sets of heights are sufficiently far apart, with a threshold depending only on $L$ and $k$. To see this, test the two sets by arbitrary monomials. Each product $P_{g,n}$ uses signs only at height $\chi(g)+n$. Splitting any representation by this height splits the boundary by height. Each nonempty part has nonempty boundary by Lemma~\ref{lem:twoforest}. Thus if the joint moment is nonzero, we obtain separate representations with indices bounded by Lemma~\ref{lem:strip}. If the product of the two separate moments is nonzero, we have the same bounded representations, and their union represents the joint monomial. In either case each underlying random variable used in the law of the products for one part has center height within a fixed distance of that part's sign heights. Indeed both $n$ and the corresponding ranges $r$ in \eqref{eq:neighbors} are bounded. Hence for sufficiently separated heights the two collections are disjoint and the joint moment factors. If both quantities are zero there is nothing to check.
+
+All coordinates read by the observations at time $n$ have heights $n+O(1)$, and they lie in a fixed strip because $j$ is absent from $J$. This proves Proposition~\ref{prop:dependence} in this case.
+
+\subsection{Omitting $s_1$ or $s_2$}
+Suppose that $J$ omits 1 or 2, and let $H$ be generated by the $s_i$ with $i\in J$. Choose $a\in\{1,2\}$ with $R(H)\subseteq\langle s_a\rangle$. On each coset $gF$ consider the graph whose vertices are the lines $v\langle s_i\rangle$ with $v\in gF$ and $i=1,2$, and whose edges are the centers $v$, each joining the two lines through $v$. It is connected by generation and has no cycle by freeness, so it is a tree. Each line of color $i$ carries the signs of color $i$ at its sites.
+
+One can choose a root line in every tree equivariantly for $H$. Put
+\[
+ \Lambda(gF)=g\,R(g)^{-1}\langle s_a\rangle .
+\]
+This is a line in the tree of $gF$. It depends only on the coset, since replacing $g$ by $gf$ with $f\in F$ replaces $R(g)^{-1}$ by $f^{-1}R(g)^{-1}$. For $h\in H$ we get $\Lambda(hgF)=hg\,R(g)^{-1}R(h)^{-1}\langle s_a\rangle=h\Lambda(gF)$, because $R(h)$ lies in $\langle s_a\rangle$.
+
+Keep all signs of colors $3,\ldots,k$, all signs on the root lines, and all $P_{g,n}$ for every integer $n$. These are unrestricted coordinates for $X$. Indeed, across the edge $g$, knowing either line one recovers the other by multiplying its signs by $P_{g,n}$ and the remaining colors at the corresponding indices, for all $n\in\mathbb Z$. Propagate from the root. Each individual recovery uses just a finite path. This gives a continuous group isomorphism onto the indicated product space, equivariant for $H$. In particular, conditional on the products with positive index, all the other retained coordinates are independent fair signs by the conditional Haar law.
+
+Each fixed cylinder function can therefore be read from a finite list of independent random variables, including those needed for the products with positive index. Translating by $H$ translates this list, since both the roots and the priority rule are equivariant. The sites and centers of the variables read at time $n$ have heights $n+O(1)$. So the variables read in two sets of times are disjoint if these sets are far enough apart. This proves Proposition~\ref{prop:dependence} in the remaining case.
+
+\subsection{Convergence almost everywhere}
+We prove \ref{it:proper} of Theorem~\ref{thm:graph}. Normalize the functions to the unit ball, and first let them be cylinder functions. Partition the times into $B+1$ residue classes. Within each class the random variables $Y_{J,n}$ are jointly independent by Proposition~\ref{prop:dependence}. For each fixed vector $v$ of complex numbers with $|v_n|\le1$ and each $\epsilon>0$,
+\[
+ \mu\left\{\left|\sum_{n=1}^Nv_n(Y_{J,n}-\E_\mu Y_{J,n})\right|>\epsilon N\right\}\le C_B\exp(-c_B\epsilon^2N)
+\]
+with positive constants. Indeed, take real and imaginary parts in each class. For a real centered summand $V$ in $[-2,2]$, convexity gives $\E e^{tV}\le\cosh(2t)\le e^{2t^2}$. Multiply in the class and use the exponential Markov bound on both signs with threshold $\epsilon N/[2(B+1)]$ and $t=\epsilon/[8(B+1)]$. Sum over the classes and parts.
+
+A union bound over $\Lists_N$ is summable for each fixed $\epsilon>0$. This gives convergence almost everywhere for cylinder functions by Borel--Cantelli and mixing, since $\E_\mu Y_{J,n}\to c_J$. For general bounded functions take cylinder approximations in $L^1$ within the same unit ball. Telescoping bounds the error uniformly over $\Lists_N$ by the sum of ordinary ergodic averages of the absolute errors in one function at a time. By Birkhoff's theorem the integral of the upper limit of this error is at most the sum of the $L^1$ errors. The same bound holds for the change in $c_J$. Taking countably many successively finer approximations proves the result. The sets $\Lists_N$ that contain only the constant vector $(1,\ldots,1)$ give ordinary convergence. With Proposition~\ref{prop:graph} this completes the proof of Theorem~\ref{thm:graph}.\qed
+
+\section{Free generators and Bernoulli restrictions}\label{sec:free}
+We turn to Theorem~\ref{thm:free}. From now on $\Gamma$ has no edges, so that $G$ is free on $s_1,\ldots,s_k$. We keep the notation of Section~\ref{sec:signs} but change the law of the products. For every $g\in G$ and $r\ge1$ make independent choices. With probability $1/(r+1)$ declare $(g,r)$ active and set all $P_{g,n}$ with $n\in I_r$ to a single fair sign. Otherwise use independent fair signs throughout the interval. All sign draws are independent of these decisions and of the draws in other intervals and at other centers. Let $\mu$ be the resulting measure on $X$.
+
+\begin{proposition}\label{prop:freemixing}
+The action of $G$ on $(X,\mu)$ is mixing of all orders, and it has the property \textup{\ref{it:norm}} of Theorem~\textup{\ref{thm:graph}}. The functions $f_i(x)=x_{i,1_G}$ satisfy \textup{\ref{it:freeosc}} of Theorem~\textup{\ref{thm:free}}.
+\end{proposition}
+\begin{proof}
+At a center and in an interval $I_r$, the product over a nonempty set of indices has expectation $1/(r+1)$ if the number of indices is even and zero if it is odd. Such contributions multiply independently. If $|\E_\mu X_A|\ge\epsilon>0$, then $r+1\le1/\epsilon$ for every interval used by the representation, and the number of distinct centers is bounded since each costs a factor at most $1/2$. There is a bounded number of indices per center. This is condition \ref{it:bounded} of Proposition~\ref{prop:mixing}. Condition \ref{it:local} holds with $K_n=\{1_G\}$, since the sequences $(P_{g,n})_{n\ge1}$ at different centers are independent.
+
+At the center $1_G$ there are almost surely infinitely many active intervals with either sign, by independence and the second Borel--Cantelli lemma. Lemma~\ref{lem:osc} gives the last assertion.
+\end{proof}
+
+For the Bernoulli property we use only that the sequences $(P_{g,n})_{n\ge1}$, $g\in G$, are independent and identically distributed, and the conditional Haar law given these products.
+
+\begin{lemma}\label{lem:subtree}
+Form a graph whose vertices are the centers $g\in G$ and the lines $g\langle s_i\rangle$ of color $i$, joining each center to the $k$ lines through it. Suppose that a subgroup $H$ preserves a connected subtree that contains a center, and that every center in the subtree has at least one incident line outside it. Then the restriction of the action to $H$ is a Bernoulli shift.
+\end{lemma}
+\begin{proof}
+The graph is a tree. It is connected by generation, and a simple cycle would give a nonempty reduced product of nonzero powers of the generators equal to the identity, since successive lines have distinct colors. A line of color $i$ carries the variables $x_{i,u}$ at its sites $u$. These sets of variables partition the coordinates.
+
+Root the tree at the given subtree. At a center in it, the incident lines outside it are children. At every other center, the unique line towards the subtree is the parent and the remaining $k-1$ lines are children. Each line outside the subtree has exactly one parent center. At each center $g$, designate the child line of least color, say $i(g)$. This choice is $H$-equivariant.
+
+Retain all the sequences $(P_{g,n})_{n\ge1}$ and all signs except
+\[
+ x_{i(g),\,gs_{i(g)}^n},\qquad g\in G,\quad n\ge1.
+\]
+The omitted indices are distinct. To recover these signs, start at the centers in the subtree and proceed by distance from it. At $g$, multiply $P_{g,n}$ by the other $k-1$ signs in its defining product. Those on lines of the subtree or on undesignated children are retained, and any parent line has already been filled. Each recovery uses only finitely many preceding steps.
+
+This change of coordinates is a continuous group isomorphism onto the product of the space of the positive-index products and the retained sign space. At fixed products it identifies the product Haar law of the retained signs with Haar measure on the corresponding coset, by translation from the kernel. Thus the retained signs are independent fair signs, independent of the products. Left translation by $H$ permutes the retained indices and the centers, freely on each index set. Choosing one representative per orbit identifies the combined law with a product of identical laws indexed by $H$, with its Bernoulli action.
+\end{proof}
+
+\begin{proposition}\label{prop:forest-bernoulli}
+For each nonempty proper $J\subset\{1,\ldots,k\}$, the subgroup generated by the $s_i$ with $i\in J$ acts as a Bernoulli shift. For $k\ge3$ every nonidentity element of $G$ acts as a Bernoulli transformation.
+\end{proposition}
+\begin{proof}
+For the first assertion take the centers in that subgroup and all their lines of colors in $J$. This subtree has $k-|J|$ child lines at every center in it. For the cyclic assertion conjugate the element so that it is either a nonzero power of one generator or a reduced product of powers with distinct first and last colors. This is achieved by combining end powers cyclically. In the first case restrict the corresponding generator shift to the subgroup of powers, grouping coordinates by cosets. In the second case repeat the word in both directions, using one line for each power. This gives an invariant bi-infinite geodesic with only two incident lines at each of its centers. Apply Lemma~\ref{lem:subtree}.
+\end{proof}
+
+\begin{lemma}\label{lem:bernoulliaverages}
+Let $H$ be a group that acts as a Bernoulli shift on a probability space $(X,\mu)$, let $t_1,\ldots,t_m\in H$ generate a free group of rank $m$, and put $T_ix=t_i^{-1}x$. Then for all bounded $f_1,\ldots,f_m$
+\[
+ \frac1N\sum_{n=1}^N\prod_{i=1}^mf_i(T_i^nx)\longrightarrow\prod_{i=1}^m\int f_i\,d\mu\qquad\text{almost everywhere}.
+\]
+\end{lemma}
+\begin{proof}
+In the Bernoulli model first take functions depending on finite coordinate lists $U_i\subset H$. At time $n$ the lists are $t_i^nU_i$, pairwise disjoint for all sufficiently large $n$ by freeness. Each time intersects only boundedly many others, since for fixed $i$, $j$, $u\in U_i$ and $u'\in U_j$ the equation $t_i^nu=t_j^mu'$ determines at most one $m$ given $n$. Thus the variance of the average is $O(1/N)$. Use the square subsequence and bounded interpolation. For general functions normalize to the unit ball and approximate in $L^1$ by functions of finitely many coordinates in the unit ball. Telescoping and Birkhoff's theorem for each $T_i$ bound the integral of the upper limit of the absolute error of the averages by the sum of the individual $L^1$ errors. The same bound holds for the change of the limiting constant.
+\end{proof}
+
+By Proposition~\ref{prop:forest-bernoulli}, Lemma~\ref{lem:bernoulliaverages} applies to the subgroup generated by the $s_i$ with $i\in J$ for each nonempty proper $J$. This gives the convergence almost everywhere in \ref{it:freenorm} of Theorem~\ref{thm:free}.
+
+\begin{remark}\label{rem:squares}
+The whole action of $G$ is not Bernoulli, since Lemma~\ref{lem:bernoulliaverages} for $s_1,\ldots,s_k$ would contradict Proposition~\ref{prop:freemixing}. The same is true for the subgroup generated by $s_1^2,\ldots,s_k^2$. It is a proper subgroup of $G$, and it is free on these squares. For $f_i(x)=x_{i,1_G}$ the product at time $n$ along the squares is $P_{1_G,2n}$. These signs are still constant while $2n$ runs through an active interval $I_r$, so the averages over $1\le n\le N$ with $N=\lfloor N_r/2\rfloor$ show that the upper limit is still $1$ and the lower limit $-1$. The base space of the Bernoulli shifts that we obtain can have infinite entropy.
+\end{remark}
+
+\section{Cyclic restrictions for two generators}\label{sec:two-cyclic}
+It remains to treat single elements of $G$ for $k=2$. We keep the law of Section~\ref{sec:free}.
+
+\begin{proposition}\label{prop:two-cyclic}
+For $k=2$ every nonidentity element of $G$ acts as a Bernoulli transformation.
+\end{proposition}
+\begin{proof}
+Suppress the centers, which have degree two, in the tree of Lemma~\ref{lem:subtree}. Its vertices are now the lines and its edges are indexed by $g\in G$. We have
+\[
+ P_{g,n}=x_{1,gs_1^n}x_{2,gs_2^n}\qquad(n\in\mathbb Z).
+\]
+The entire configuration is equivalent to the signs on any one initial line and the sequences $(P_{g,n})_{n\in\mathbb Z}$ on all edges. Indeed, at $g$ the sequences on the two lines, each indexed relative to $g$, differ by coordinatewise multiplication by this sequence. Starting at the initial line, propagate along the tree. These formulas give a continuous group isomorphism, each coordinate using a finite path. Thus conditional on the products with positive index, the initial line and all products with nonpositive index are independent fair signs by the conditional Haar law.
+
+As in Proposition~\ref{prop:forest-bernoulli}, it remains to treat a word $w=s_{i_1}^{d_1}\cdots s_{i_m}^{d_m}$ with $m\ge2$, nonzero integer exponents and alternating colors, also across the ends. Let $c_{tm+q}=w^ts_{i_1}^{d_1}\cdots s_{i_q}^{d_q}$ for $t\in\mathbb Z$ and $0\le q<m$, with $c_{tm}=w^t$. These are the successive edges of a bi-infinite path. Group them into periods of $m$ edges. Let $Y_t(n)=x_{i_m,w^ts_{i_m}^n}$ be the incoming line at period $t$. Writing $\delta_q=\sum_{l=q+1}^md_l$, passage through one period gives
+\begin{equation}\label{eq:period}
+ Y_{t+1}(n)=Y_t(n+\delta_0)\prod_{q=0}^{m-1}P_{c_{tm+q},\,n+\delta_q}.
+\end{equation}
+Indeed each crossing multiplies by the product at the crossing center, and the next indexing origin moves by the following exponent. Every $Y_t$ consists of independent fair signs and is independent of all products $P_{g,n}$, by the initial-line description with this line as root.
+
+\emph{Making the activity visible.} Group the off-path edges into periods as well, choosing one representative in each orbit of left multiplication by $w$ and placing its $w^t$ translate in period $t$. There is at least one such orbit since the lines have infinite degree. The sequences $(P_{g,n})_{n\in\mathbb Z}$ in the periods are independent and identically distributed. We first recode them invertibly within each period so that the activity decisions on the path are visible. The signs with nonpositive index of one off-path edge in the period supply countably many independent uniform variables by partition into infinite lists and binary expansion, invertibly modulo null sets. For each interval $I_r$ at each path edge, use a separate uniform variable. Given the word of signs there, split the unit interval according to the conditional probability that the interval is active given that word. For $\theta=1/(r+1)$ and $b=|I_r|$ this probability is $\theta/(\theta+(1-\theta)2^{1-b})$ if the word is constant and zero otherwise. Record the resulting flag and the position rescaled to the unit interval in the chosen piece, retaining the word. The original uniform is recovered from these data, also for a deterministic flag. This gives the original joint law of flags and words, with independent residual uniforms, which replace the original uniforms from here on. In particular, conditional on the flags, the signs on the path edges at inactive intervals and nonpositive indices are independent fair signs, independent of the words on the active intervals.
+
+\emph{Good periods.} Call a period good if for every $n\in\mathbb Z$ at least one of the two factors with $q=0$ and $q=1$ in the product in \eqref{eq:period} is \emph{eligible}, which means that it uses a nonpositive index or an index in an inactive interval. This has positive probability. Indeed the two indices differ by the fixed number $\delta_0-\delta_1=d_1$. Two positive indices at this distance lie in intervals $I_r$ and $I_{r'}$ with $|r-r'|\le|d_1|$, since every interval has length at least one. The sum over such pairs $(r,r')$ of the probabilities that both intervals are active is finite, by independence across the two edges and $\sum_r(r+1)^{-2}<\infty$. Choose $r_0$ so that the sum over pairs with both $r,r'>r_0$ is less than $1/2$. With positive probability all flags for intervals $I_r$ with $r\le r_0$ on both edges are off, independently of that tail.
+
+\emph{New independent symbols.} In a good period, for each $n$ select the first eligible factor among those two. The selected signs are distinct since each of the two index maps is a translation. Given the flags and all other period data, they are independent fair signs. Replace this entire selected list in the period data by the outgoing line $Y_{t+1}$. In a bad period retain all period data. These new symbols are independent with identical laws. Indeed, on any finite interval of periods start with the incoming line, independent of the original period data throughout that interval. Read forward. Even given the incoming line and the past, replacing the selected signs multiplies them by fixed signs conditional on the retained data, preserving their law. Thus the conditional law of the current symbol is fixed, and the incoming line for the next step is determined by the current symbol and incoming line.
+
+\emph{Recovery.} Good periods are visible from the symbols and occur arbitrarily far in the past almost surely. For any $t$ read the outgoing line at the last good period strictly before $t$ and propagate through the intervening bad periods to obtain $Y_t$. The identity \eqref{eq:period} now recovers the replaced signs in each good period. Inverting the within-period recoding and the tree coordinates recovers the configuration. All choices are equivariant for translation by $w$, which shifts the periods. This is the asserted Bernoulli isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:free}}]
+Proposition~\ref{prop:freemixing} gives mixing of all orders, the convergence in $L^2$ and \ref{it:freeosc}. Propositions~\ref{prop:forest-bernoulli} and~\ref{prop:two-cyclic} give the Bernoulli assertions in \ref{it:freemix}. The convergence almost everywhere in \ref{it:freenorm} was shown after Lemma~\ref{lem:bernoulliaverages}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Austin} T. Austin, \emph{Non-convergence of some non-commuting double ergodic averages}, \href{https://arxiv.org/abs/2407.08630}{arXiv:2407.08630}.
+\bibitem{FLW} N. Frantzikinakis, E. Lesigne and M. Wierdl, \emph{Random sequences and pointwise convergence of multiple ergodic averages}, \href{https://arxiv.org/abs/1012.1130}{arXiv:1012.1130}.
+\bibitem{Goel} D. Goel, \emph{Multiple ergodic averages converge pointwise after averaging the starting point along all but two commuting maps}, \href{https://doi.org/10.5281/zenodo.25738765}{doi:10.5281/zenodo.25738765}, 2026.
+\bibitem{GXZ} Z. Guo, R. Xiao and S. Zhang, \emph{Pointwise convergence of bilinear ergodic averages for commuting transformations}, \href{https://arxiv.org/abs/2610.26388v3}{arXiv:2610.26388v3}.
+\bibitem{HSY} W. Huang, S. Shao and X. Ye, \emph{A counterexample on multiple convergence without commutativity}, \href{https://arxiv.org/abs/2407.10728}{arXiv:2407.10728}.
+\bibitem{Tao} T. Tao, \emph{Norm convergence of multiple ergodic averages for commuting transformations}, \href{https://arxiv.org/abs/0707.1117}{arXiv:0707.1117}.
+\bibitem{Lean} F. van Doorn, P. Durcik, J. Roos, L. Slav\'ikov\'a and C. Thiele, \emph{Pointwise convergence of ergodic averages with respect to two commuting transformations}, \href{https://github.com/roos-j/lean-twocommuting}{formalization}, 2026.
+\end{thebibliography}
+\end{document}
